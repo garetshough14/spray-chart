@@ -231,6 +231,43 @@
   gap: 10px;
 }
 
+.plotCard {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(3, 22, 47, 0.35);
+  padding: 10px;
+}
+
+.diamondSvg {
+  margin-top: 8px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: crosshair;
+}
+
+.plotLegend {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.plotLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plotLegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
 .playerListVertical {
   display: grid;
   gap: 8px;
@@ -272,6 +309,62 @@
   padding-top: 10px;
   display: grid;
   gap: 8px;
+}
+
+.inlineLabel {
+  font-size: 0.9rem;
+  color: #d4e2f8;
+}
+
+.contactRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.contactBtn,
+.contactActive {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 42px;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(3, 22, 47, 0.45);
+  color: var(--text);
+}
+
+.contactActive {
+  border-color: rgba(29, 127, 224, 0.68);
+  background: linear-gradient(135deg, rgba(29, 127, 224, 0.35), rgba(20, 98, 192, 0.3));
+}
+
+.fielderGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fielderBtn,
+.fielderActive {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 42px;
+  cursor: pointer;
+  background: rgba(3, 22, 47, 0.45);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.fielderBtn small,
+.fielderActive small {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.fielderActive {
+  border-color: rgba(29, 127, 224, 0.68);
 }
 
 .playerDropdown h3 {
@@ -364,6 +457,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .fielderGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .inlineActions {
     flex-direction: column;
   }
@@ -413,5 +510,13 @@
 
   .actionsGrid {
     grid-template-columns: 1fr;
+  }
+
+  .contactRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fielderGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

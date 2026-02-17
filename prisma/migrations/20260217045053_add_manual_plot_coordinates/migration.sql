@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "GamePlayerAction" ADD COLUMN     "plotEndX" DOUBLE PRECISION,
+ADD COLUMN     "plotEndY" DOUBLE PRECISION,
+ADD COLUMN     "plotStartX" DOUBLE PRECISION,
+ADD COLUMN     "plotStartY" DOUBLE PRECISION;
