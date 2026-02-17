@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  teams        Team[]
+  players      Player[]
+  sprayEvents  SprayEvent[]
+  gameEvents   GameEvent[]
+  playerActions GamePlayerAction[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Team {
+  id        String   @id @default(cuid())
+  name      String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  players   Player[]
+  events    SprayEvent[]
+  gameEvents GameEvent[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model Player {
+  id         String      @id @default(cuid())
+  name       String
+  userId     String
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teamId     String?
+  team       Team?       @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  batSide    BatterSide?
+  sprayEvents SprayEvent[]
+  gameActions GamePlayerAction[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([userId])
+  @@index([teamId])
+  @@index([name])
+}
+
+model SprayEvent {
+  id               String         @id @default(cuid())
+  userId           String
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teamId           String?
+  team             Team?          @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  playerId         String
+  player           Player         @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  eventDate        DateTime       @default(now())
+  battedBallType   BattedBallType
+  pitcherHandedness PitcherHandedness?
+  x                Float
+  y                Float
+  exitVelocity     Float?
+  launchAngle      Float?
+  notes            String?
+  createdAt        DateTime       @default(now())
+
+  @@index([userId, eventDate])
+  @@index([playerId])
+  @@index([teamId])
+}
+
+enum BattedBallType {
+  GROUND_BALL
+  LINE_DRIVE
+  FLY_BALL
+  POP_UP
+}
+
+enum BatterSide {
+  LEFT
+  RIGHT
+  SWITCH
+}
+
+enum PitcherHandedness {
+  LEFT
+  RIGHT
+}
+
+model GameEvent {
+  id         String            @id @default(cuid())
+  userId     String
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teamId     String
+  team       Team              @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  eventDate  DateTime
+  status     GameEventStatus   @default(LIVE)
+  actions    GamePlayerAction[]
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  @@index([userId, eventDate])
+  @@index([teamId, eventDate])
+}
+
+enum GameEventStatus {
+  LIVE
+  FINAL
+}
+
+model GamePlayerAction {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameEventId String
+  gameEvent   GameEvent    @relation(fields: [gameEventId], references: [id], onDelete: Cascade)
+  playerId    String
+  player      Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  action      PlayerAction
+  notes       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([gameEventId, playerId])
+  @@index([userId, createdAt])
+}
+
+enum PlayerAction {
+  SINGLE
+  DOUBLE
+  TRIPLE
+  HOME_RUN
+  WALK
+  STRIKEOUT
+  GROUND_OUT
+  FLY_OUT
+}
